@@ -5,33 +5,42 @@ import { PostType } from "@/types/post";
 import { headerImgPath } from "./url";
 
 export const siteConfig = {
-  url: "https://uumair327.github.io",
-  title: "uumair327",
-  description: "uumair327",
-  copyright: "uumair327 © All rights reserved.",
+  url: "https://umairansari.in",
+  title: "Umair Ansari",
+  description: "Portfolio, engineering posts, and apps by Mohd Umair Ansari, including Formaira.",
+  copyright: "Umair Ansari © All rights reserved.",
   since: 2024,
   googleAnalyticsId: "G-SM3Z0KDM2T",
-  author: "uumair327",
+  author: "Mohd Umair Ansari",
   email: "uumair327@gmail.com",
-  profile: "https://uumair327.github.io/profile.png",
+  profile: "https://umairansari.in/profile.png",
 };
 
 const getRelativeUrl = (url?: string) => {
-  if (!url) return siteConfig.url;
+  if (!url) return `${siteConfig.url}/`;
 
-  return `${siteConfig.url}/${url.replace(/^\/+/g, "")}`;
+  const clean = url.replace(/^\/+|\/+$/g, "");
+  return clean ? `${siteConfig.url}/${clean}/` : `${siteConfig.url}/`;
 };
 
-export const getBaseMetadata = ({ title, path }: { title: string; path?: string }): Metadata => {
+export const getBaseMetadata = ({
+  title,
+  path,
+  description,
+}: {
+  title: string;
+  path?: string;
+  description?: string;
+}): Metadata => {
   const url = getRelativeUrl(path);
-  const { description } = siteConfig;
+  const metaDescription = description ?? siteConfig.description;
 
   return {
     title,
-    description,
+    description: metaDescription,
     openGraph: {
       title,
-      description,
+      description: metaDescription,
       siteName: siteConfig.title,
       url,
       type: "website",
@@ -100,7 +109,7 @@ export const JSONLD = (post: PostType) => {
     title: post.title,
     headline: post.title,
     datePublished: new Date(post.date).toISOString(),
-    inLanguage: "ko",
+    inLanguage: "en",
     mainEntityOfPage: { "@type": "WebPage", "@id": getRelativeUrl(post.url) },
   };
   return JSON.stringify(jsonLD);

@@ -27,7 +27,10 @@ export default function Footer() {
             <Link href="/">Home</Link>
             <Link href="/post">Post</Link>
             <Link href="/project">Project</Link>
+            <Link href="/formaira">Formaira</Link>
             <Link href="/resume">About</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/delete-account">Delete Account</Link>
           </Col>
         </Row>
       </FooterNavBar>
@@ -72,7 +75,8 @@ const FooterNavBar = styled(Container)`
   .col-2 {
     display: flex;
     justify-content: flex-end;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
     ${maxMedia.tablet} {
       justify-content: center;
     }

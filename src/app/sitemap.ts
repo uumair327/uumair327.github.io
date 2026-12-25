@@ -4,14 +4,14 @@ import { allPosts } from "@/constants/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = allPosts.map(post => ({
-    url: `https://uumair327.github.io/${post._raw.flattenedPath}`,
+    url: `https://umairansari.in/${post._raw.flattenedPath}/`,
     lastModified: new Date(post.date).toISOString().split("T")[0],
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  const routes = ["", "/post", "/project"].map(route => ({
-    url: `https://uumair327.github.io${route}`,
+  const routes = ["/", "/post/", "/project/", "/formaira/", "/privacy/", "/delete-account/"].map(route => ({
+    url: `https://umairansari.in${route}`,
     lastModified: new Date().toISOString().split("T")[0],
     priority: 0.5,
   }));
